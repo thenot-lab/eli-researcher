@@ -15,12 +15,11 @@ This is Eli's autonomous nervous system.
 
 import json
 import logging
-import threading
 import time
 import urllib.request
 import urllib.error
-from dataclasses import dataclass, field, asdict
-from datetime import datetime, timedelta
+from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 from typing import Optional, Dict, List
 from xml.etree import ElementTree as ET
@@ -471,7 +470,7 @@ class OpportunityDetector:
             for i, action in enumerate(opp.action_items, 1):
                 content += f"{i}. {action}\n"
 
-            content += f"""
+            content += """
 ## Notes
 - This opportunity was detected by Eli's autonomous research system
 - Review and evaluate for potential implementation
@@ -654,7 +653,7 @@ class SystemImprover:
             for i, action in enumerate(improvement.action_items, 1):
                 content += f"{i}. {action}\n"
 
-            content += f"""
+            content += """
 ## Notes
 - This improvement was discovered by Eli's autonomous scanning system
 - Review and prioritize for implementation
