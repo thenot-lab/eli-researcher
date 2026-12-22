@@ -14,10 +14,10 @@ import logging
 import threading
 import time
 from datetime import datetime, timedelta
-from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
 from researcher import (
+    ELI_RESEARCH_ROOT,
     NewsScanner,
     OpportunityDetector,
     SystemImprover,
@@ -30,7 +30,9 @@ from researcher import (
 # Configuration
 # ============================================================================
 
-ELI_RESEARCH_ROOT = Path("/eli/research")
+# Use researcher's resolved root: /eli/research, or the local .research/
+# fallback when /eli is not writable (the log file must live where the
+# directory was actually created).
 LOG_FILE = ELI_RESEARCH_ROOT / "scheduler.log"
 
 # Setup logging
