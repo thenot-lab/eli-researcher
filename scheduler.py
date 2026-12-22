@@ -14,10 +14,10 @@ import logging
 import threading
 import time
 from datetime import datetime, timedelta
-from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
 from researcher import (
+    ELI_RESEARCH_ROOT,
     NewsScanner,
     OpportunityDetector,
     SystemImprover,
@@ -30,7 +30,9 @@ from researcher import (
 # Configuration
 # ============================================================================
 
-ELI_RESEARCH_ROOT = Path("/eli/research")
+# Use researcher's resolved root: /eli/research, or the local .research/
+# fallback when /eli is not writable (the log file must live where the
+# directory was actually created).
 LOG_FILE = ELI_RESEARCH_ROOT / "scheduler.log"
 
 # Setup logging
@@ -180,7 +182,7 @@ class ResearchScheduler:
     def _task_news_scan(self):
         """Task: Scan news feeds."""
         scanner = NewsScanner()
-        articles = scanner.scan()
+        scanner.scan()
         scanner.save_digest()
 
     def _task_opportunity_detection(self):
@@ -291,7 +293,7 @@ def run_demo():
     scheduler = ResearchScheduler()
 
     # Run in background thread
-    thread = scheduler.run_threaded(poll_interval=30)
+    scheduler.run_threaded(poll_interval=30)
 
     # Print status after some time
     time.sleep(5)
